@@ -1,6 +1,8 @@
 
 package br.com.cinecolecao.service;
 
+import br.com.cinecolecao.dto.FilmeRequestDTO;
+import br.com.cinecolecao.dto.FilmeResponseDTO;
 import br.com.cinecolecao.entity.Filme;
 import br.com.cinecolecao.repository.FilmeRepository;
 import org.springframework.stereotype.Service;
@@ -9,24 +11,86 @@ import java.util.List;
 
 @Service
 public class FilmeService {
-    //bd
+
     private final FilmeRepository filmeRepository;
 
     public FilmeService(FilmeRepository filmeRepository) {
         this.filmeRepository = filmeRepository;
     }
-//metodo que salva filme no banco de dados
-    public Filme salvar(Filme filme) {
-        return filmeRepository.save(filme);
+
+    // Cadastra um novo filme
+    public FilmeResponseDTO salvar(FilmeRequestDTO dto) {
+
+        Filme filme = new Filme(
+                dto.getTitulo(),
+                dto.getDiretor(),
+                dto.getAnoLancamento(),
+                dto.getGenero(),
+                dto.getSinopse()
+        );
+
+        Filme filmeSalvo = filmeRepository.save(filme);
+
+        return converterParaResponseDTO(filmeSalvo);
     }
-    //busca no repositorio uma lista com todos os filmes cadastrados no banco
-    public List<Filme> listarTodos() {
-        return filmeRepository.findAll();
+
+    // Lista todos os filmes
+    public List<FilmeResponseDTO> listarTodos() {
+
+        return filmeRepository.findAll()
+                .stream()
+                .map(this::converterParaResponseDTO)
+                .toList();
     }
-    //procura por id
-    public Filme buscarPorId(Long id) {
+
+    // Busca um filme pelo ID
+    public FilmeResponseDTO buscarPorId(Long id) {
+
+        Filme filme = buscarEntidadePorId(id);
+
+        return converterParaResponseDTO(filme);
+    }
+
+    // Busca a entidade pelo ID
+    private Filme buscarEntidadePorId(Long id) {
         return filmeRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Filme não encontrado"));
     }
 
+    // Atualiza um filme existente
+    public FilmeResponseDTO atualizar(Long id, FilmeRequestDTO dto) {
+
+        Filme filmeExistente = buscarEntidadePorId(id);
+
+        filmeExistente.setTitulo(dto.getTitulo());
+        filmeExistente.setDiretor(dto.getDiretor());
+        filmeExistente.setAnoLancamento(dto.getAnoLancamento());
+        filmeExistente.setGenero(dto.getGenero());
+        filmeExistente.setSinopse(dto.getSinopse());
+
+        Filme filmeAtualizado = filmeRepository.save(filmeExistente);
+
+        return converterParaResponseDTO(filmeAtualizado);
+    }
+
+    // Exclui um filme pelo ID
+    public void excluir(Long id) {
+
+        Filme filme = buscarEntidadePorId(id);
+
+        filmeRepository.delete(filme);
+    }
+
+    // Converte a entidade Filme em FilmeResponseDTO
+    private FilmeResponseDTO converterParaResponseDTO(Filme filme) {
+
+        return new FilmeResponseDTO(
+                filme.getId(),
+                filme.getTitulo(),
+                filme.getDiretor(),
+                filme.getAnoLancamento(),
+                filme.getGenero(),
+                filme.getSinopse()
+        );
+    }
 }
