@@ -6,6 +6,7 @@ import br.com.cinecolecao.dto.FilmeResponseDTO;
 import br.com.cinecolecao.entity.Filme;
 import br.com.cinecolecao.repository.FilmeRepository;
 import org.springframework.stereotype.Service;
+import br.com.cinecolecao.exception.FilmeNaoEncontradoException;
 
 import java.util.List;
 
@@ -51,10 +52,12 @@ public class FilmeService {
         return converterParaResponseDTO(filme);
     }
 
-    // Busca a entidade pelo ID
+    // Busca a entidade pelo ID e realiza o tratamento de erro
     private Filme buscarEntidadePorId(Long id) {
         return filmeRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Filme não encontrado"));
+                .orElseThrow(() -> new FilmeNaoEncontradoException(
+                        "Filme não encontrado com ID: " + id
+                ));
     }
 
     // Atualiza um filme existente
@@ -93,4 +96,5 @@ public class FilmeService {
                 filme.getSinopse()
         );
     }
+
 }

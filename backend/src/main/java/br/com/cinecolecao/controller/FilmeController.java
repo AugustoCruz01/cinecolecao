@@ -6,6 +6,7 @@ import br.com.cinecolecao.dto.FilmeResponseDTO;
 import br.com.cinecolecao.service.FilmeService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
 import java.util.List;
 
@@ -22,7 +23,7 @@ public class FilmeController {
     // Cadastra um novo filme
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public FilmeResponseDTO cadastrar(@RequestBody FilmeRequestDTO filme) {
+    public FilmeResponseDTO cadastrar(@Valid @RequestBody FilmeRequestDTO filme) {
         return filmeService.salvar(filme);
     }
 
@@ -42,7 +43,7 @@ public class FilmeController {
     @PutMapping("/{id}")
     public FilmeResponseDTO atualizar(
             @PathVariable Long id,
-            @RequestBody FilmeRequestDTO filme) {
+            @Valid @RequestBody FilmeRequestDTO filme) {
         return filmeService.atualizar(id, filme);
     }
 

@@ -1,13 +1,26 @@
 
 package br.com.cinecolecao.dto;
 
-public class FilmeRequestDTO {
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
+public class FilmeRequestDTO {
+    @NotBlank(message = "O título é obrigatório.")
     private String titulo;
+
+    @NotBlank(message = "O diretor é obrigatório.")
     private String diretor;
+
+    @NotNull(message = "O ano de lançamento é obrigatório.")
+    @Min(value = 1888, message = "O ano de lançamento deve ser igual ou superior a 1888.")
     private Integer anoLancamento;
+    @NotBlank(message = "O gênero é obrigatório.")
+
     private String genero;
+
     private String sinopse;
+
 
     public FilmeRequestDTO() {
     }
