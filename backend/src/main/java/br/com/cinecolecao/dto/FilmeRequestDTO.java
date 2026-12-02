@@ -4,8 +4,10 @@ package br.com.cinecolecao.dto;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 public class FilmeRequestDTO {
+
     @NotBlank(message = "O título é obrigatório.")
     private String titulo;
 
@@ -15,12 +17,18 @@ public class FilmeRequestDTO {
     @NotNull(message = "O ano de lançamento é obrigatório.")
     @Min(value = 1888, message = "O ano de lançamento deve ser igual ou superior a 1888.")
     private Integer anoLancamento;
-    @NotBlank(message = "O gênero é obrigatório.")
 
+    @NotBlank(message = "O gênero é obrigatório.")
     private String genero;
 
-    private String sinopse;
+    @NotNull(message = "A duração é obrigatória.")
+    @Positive(message = "A duração deve ser maior que zero.")
+    private Integer duracao;
 
+    @NotBlank(message = "A classificação indicativa é obrigatória.")
+    private String classificacaoIndicativa;
+
+    private String sinopse;
 
     public FilmeRequestDTO() {
     }
@@ -55,6 +63,22 @@ public class FilmeRequestDTO {
 
     public void setGenero(String genero) {
         this.genero = genero;
+    }
+
+    public Integer getDuracao() {
+        return duracao;
+    }
+
+    public void setDuracao(Integer duracao) {
+        this.duracao = duracao;
+    }
+
+    public String getClassificacaoIndicativa() {
+        return classificacaoIndicativa;
+    }
+
+    public void setClassificacaoIndicativa(String classificacaoIndicativa) {
+        this.classificacaoIndicativa = classificacaoIndicativa;
     }
 
     public String getSinopse() {

@@ -4,9 +4,9 @@ package br.com.cinecolecao.service;
 import br.com.cinecolecao.dto.FilmeRequestDTO;
 import br.com.cinecolecao.dto.FilmeResponseDTO;
 import br.com.cinecolecao.entity.Filme;
+import br.com.cinecolecao.exception.FilmeNaoEncontradoException;
 import br.com.cinecolecao.repository.FilmeRepository;
 import org.springframework.stereotype.Service;
-import br.com.cinecolecao.exception.FilmeNaoEncontradoException;
 
 import java.util.List;
 
@@ -27,6 +27,8 @@ public class FilmeService {
                 dto.getDiretor(),
                 dto.getAnoLancamento(),
                 dto.getGenero(),
+                dto.getDuracao(),
+                dto.getClassificacaoIndicativa(),
                 dto.getSinopse()
         );
 
@@ -52,7 +54,7 @@ public class FilmeService {
         return converterParaResponseDTO(filme);
     }
 
-    // Busca a entidade pelo ID e realiza o tratamento de erro
+    // Busca a entidade pelo ID
     private Filme buscarEntidadePorId(Long id) {
         return filmeRepository.findById(id)
                 .orElseThrow(() -> new FilmeNaoEncontradoException(
@@ -69,6 +71,8 @@ public class FilmeService {
         filmeExistente.setDiretor(dto.getDiretor());
         filmeExistente.setAnoLancamento(dto.getAnoLancamento());
         filmeExistente.setGenero(dto.getGenero());
+        filmeExistente.setDuracao(dto.getDuracao());
+        filmeExistente.setClassificacaoIndicativa(dto.getClassificacaoIndicativa());
         filmeExistente.setSinopse(dto.getSinopse());
 
         Filme filmeAtualizado = filmeRepository.save(filmeExistente);
@@ -93,8 +97,9 @@ public class FilmeService {
                 filme.getDiretor(),
                 filme.getAnoLancamento(),
                 filme.getGenero(),
+                filme.getDuracao(),
+                filme.getClassificacaoIndicativa(),
                 filme.getSinopse()
         );
     }
-
 }
