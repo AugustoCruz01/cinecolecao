@@ -4,6 +4,7 @@ package br.com.cinecolecao.service;
 import br.com.cinecolecao.dto.FilmeRequestDTO;
 import br.com.cinecolecao.dto.FilmeResponseDTO;
 import br.com.cinecolecao.entity.Filme;
+import br.com.cinecolecao.exception.ExclusaoNaoPermitidaException;
 import br.com.cinecolecao.exception.FilmeNaoEncontradoException;
 import br.com.cinecolecao.repository.FilmeRepository;
 import org.springframework.stereotype.Service;
@@ -84,6 +85,12 @@ public class FilmeService {
     public void excluir(Long id) {
 
         Filme filme = buscarEntidadePorId(id);
+
+        if (!filme.getMidiasFisicas().isEmpty()) {
+            throw new ExclusaoNaoPermitidaException(
+                    "Não é possível excluir este filme porque existem mídias físicas vinculadas a ele."
+            );
+        }
 
         filmeRepository.delete(filme);
     }
