@@ -1,35 +1,56 @@
+
 package br.com.cinecolecao.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-//obrjeto principal da minha aplicacao
+import jakarta.persistence.OneToMany;
 
+import java.util.ArrayList;
+import java.util.List;
+
+// Objeto principal da aplicação
 @Entity
 public class Filme {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     private String titulo;
-
     private String diretor;
-
     private Integer anoLancamento;
-
     private String genero;
-
+    private Integer duracao;
+    private String classificacaoIndicativa;
     private String sinopse;
 
-    protected Filme(){}
+    // Um filme pode possuir várias mídias físicas
+    @OneToMany(mappedBy = "filme")
+    private List<MidiaFisica> midiasFisicas = new ArrayList<>();
 
-    public Filme(String titulo, String diretor, Integer anoLancamento, String genero, String sinopse) {
+    // Construtor exigido pelo JPA
+    protected Filme() {
+    }
+
+    // Construtor para criação de filmes
+    public Filme(String titulo, String diretor, Integer anoLancamento,
+                 String genero, Integer duracao,
+                 String classificacaoIndicativa, String sinopse) {
         this.titulo = titulo;
         this.diretor = diretor;
         this.anoLancamento = anoLancamento;
         this.genero = genero;
+        this.duracao = duracao;
+        this.classificacaoIndicativa = classificacaoIndicativa;
         this.sinopse = sinopse;
+    }
+
+    // Getters e Setters
+
+    public Long getId() {
+        return id;
     }
 
     public String getTitulo() {
@@ -56,6 +77,30 @@ public class Filme {
         this.anoLancamento = anoLancamento;
     }
 
+    public String getGenero() {
+        return genero;
+    }
+
+    public void setGenero(String genero) {
+        this.genero = genero;
+    }
+
+    public Integer getDuracao() {
+        return duracao;
+    }
+
+    public void setDuracao(Integer duracao) {
+        this.duracao = duracao;
+    }
+
+    public String getClassificacaoIndicativa() {
+        return classificacaoIndicativa;
+    }
+
+    public void setClassificacaoIndicativa(String classificacaoIndicativa) {
+        this.classificacaoIndicativa = classificacaoIndicativa;
+    }
+
     public String getSinopse() {
         return sinopse;
     }
@@ -64,19 +109,7 @@ public class Filme {
         this.sinopse = sinopse;
     }
 
-    public String getGenero() {
-        return genero;
+    public List<MidiaFisica> getMidiasFisicas() {
+        return midiasFisicas;
     }
-
-    public void setGenero(String genero) {
-        this.genero = genero;
-
-    }
-
-    public Long getId() {
-        return id;
-    }
-
 }
-
-

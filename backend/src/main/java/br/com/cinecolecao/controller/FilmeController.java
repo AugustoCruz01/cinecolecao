@@ -1,10 +1,12 @@
 
 package br.com.cinecolecao.controller;
 
-import br.com.cinecolecao.entity.Filme;
+import br.com.cinecolecao.dto.FilmeRequestDTO;
+import br.com.cinecolecao.dto.FilmeResponseDTO;
 import br.com.cinecolecao.service.FilmeService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
 import java.util.List;
 
@@ -18,20 +20,37 @@ public class FilmeController {
         this.filmeService = filmeService;
     }
 
+    // Cadastra um novo filme
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Filme cadastrar(@RequestBody Filme filme) {
+    public FilmeResponseDTO cadastrar(@Valid @RequestBody FilmeRequestDTO filme) {
         return filmeService.salvar(filme);
     }
-//permite funcionamento lado cliente e retorna a lista
+
+    // Lista todos os filmes
     @GetMapping
-    public List<Filme> listarTodos() {
+    public List<FilmeResponseDTO> listarTodos() {
         return filmeService.listarTodos();
     }
-//criar rota atravez do id
+
+    // Busca um filme pelo ID
     @GetMapping("/{id}")
-    public Filme buscarPorId(@PathVariable Long id) {
+    public FilmeResponseDTO buscarPorId(@PathVariable Long id) {
         return filmeService.buscarPorId(id);
     }
 
+    // Atualiza um filme existente
+    @PutMapping("/{id}")
+    public FilmeResponseDTO atualizar(
+            @PathVariable Long id,
+            @Valid @RequestBody FilmeRequestDTO filme) {
+        return filmeService.atualizar(id, filme);
+    }
+
+    // Exclui um filme pelo ID
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void excluir(@PathVariable Long id) {
+        filmeService.excluir(id);
+    }
 }
