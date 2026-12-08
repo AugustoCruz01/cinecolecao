@@ -223,7 +223,6 @@ Abra um terminal e execute:
 git clone https://github.com/AugustoCruz01/cinecolecao
 ```
 
-Substitua `https://github.com/AugustoCruz01/cinecolecao` pelo endereço HTTPS do repositório no GitHub.
 
 Entre na pasta do projeto:
 
